@@ -245,13 +245,6 @@ Python versions are pinned in `requirements.txt` (NumPy 2.2.1, pandas 2.2.3, Net
 - Predictions are investigation leads, not proof of fraud. Any flagged transaction needs human review before action.
 - Nodes in the graph are transactions, not accounts. A community of transactions is a pattern worth investigating, not a proven fraud ring.
 
-## Team
+## UI
+<img width="1280" height="680" alt="image" src="https://github.com/user-attachments/assets/ae0f15ef-6c00-45ac-9044-59e49a8b25bf" />
 
-| Member | Role |
-| --- | --- |
-| Menna Allah El Sayed Badawy Ali | Backend |
-| Nermin Khaled Abdel Mottaleb Mohamed | UI Design |
-| Hagar Osama Mohamed Lotfy | Frontend |
-| Weaam Abdel Nasser Karam Abu Khamis | Frontend |
-
-All team members collaborate on the AI and modelling work.
