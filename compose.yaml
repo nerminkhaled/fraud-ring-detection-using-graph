@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - fraudguard_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  fraudguard:
+    build: .
+    environment:
+      MONGO_URI: mongodb://mongo:27017/fraudguard_local
+    ports:
+      - "127.0.0.1:8766:8766"
+    depends_on:
+      mongo:
+        condition: service_healthy
+volumes:
+  fraudguard_mongo:
