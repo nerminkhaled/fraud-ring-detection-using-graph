@@ -188,6 +188,23 @@ function paging(page, result, action) {
 
 const baseOverview = overview, baseResults = results, baseNetwork = network;
 const baseMembers = members, basePerformance = performance, baseCompare = compare, baseGraphData = graphData;
+
+// Reuse the original chart cards (class donut + transactions over time) from app.js,
+// but fill the Risk card with the real model run instead of the "not run" placeholder.
+function overviewCharts(summary, run) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = baseOverview();
+  const cards = [...tpl.content.querySelectorAll('.overview-charts > .card')];
+  if (cards.length < 3) return '';
+  const flagged = run.flagged, scored = run.scored, rate = scored ? flagged / scored * 100 : 0;
+  const risk = card(`<h3>Risk Overview</h3><p>${e(run.model)} · ${e(run.variant)}</p>
+    <div class="risk-value">${rate.toFixed(1)}%</div><p>model-flagged transactions</p>
+    <div class="meter"><i style="width:${rate}%"></i></div>
+    <div class="between"><span><i class="dot red"></i>Model-flagged</span><b>${num(flagged)}</b></div>
+    <div class="between"><span><i class="dot"></i>Non-flagged</span><b>${num(scored - flagged)}</b></div>
+    <div class="chartfoot">Model flags ≠ ground-truth class labels.</div>`);
+  return `<div class="grid overview-charts">${cards[0].outerHTML}${cards[1].outerHTML}${risk}</div>`;
+}
 overview = function () {
   if (state.demo || !live.analysis) return baseOverview();
   const summary = dataSummary(), run = nowRun(), best = live.analysis.best;
@@ -196,6 +213,7 @@ overview = function () {
     stats([['Total Transactions',num(summary.n),'Across '+summary.steps+' time steps'],
       ['Graph Edges',num(summary.edges),'Directed links'],['Illicit Labels',num(summary.illicit),'Ground-truth labels','var(--red)'],
       ['Unknown Labels',num(summary.unknown),'Included in graph construction','var(--gray)']]) +
+    overviewCharts(summary, run) +
     card(`<div class="between"><div><h2>Latest analysis</h2><p>Primary run selected by validation F1, with Average Precision as the tie-breaker.</p></div>
       ${btn('View results','nav','results')}</div>
       ${table(['Model','Feature set','Test F1','Decision threshold'],[[e(best.model),e(best.variant),percent(best.test.f1),thresholdText(best.threshold)]])}`) +
