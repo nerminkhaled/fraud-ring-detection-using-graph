@@ -180,7 +180,8 @@ Then open http://127.0.0.1:8766.
 
 Docker starts two services: `mongo` (MongoDB 7) and `fraudguard` (the Node + Python app, port `8766`). Stop it with `docker compose down`.
 
-> Note: comprehensive testing of this version was done with the direct local run, not Docker.
+> Note: this version was tested with both the direct local run and Docker (`docker compose up --build`), including dataset upload, validation and analysis.
+> This option only requires Docker Desktop (or Docker Engine with Compose) running — Node.js, Python and MongoDB do not need to be installed separately. The first build downloads the base images and the Python/Node libraries, so it can take several minutes and needs an internet connection. Later starts are fast: run `docker compose up` without `--build`. Avoid `docker compose down -v` unless you want to delete the MongoDB data volume.
 
 ### Run manually — Node server only (alternative)
 
