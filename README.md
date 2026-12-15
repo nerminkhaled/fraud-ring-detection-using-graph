@@ -247,5 +247,9 @@ Python versions are pinned in `requirements.txt` (NumPy 2.2.1, pandas 2.2.3, Net
 - Nodes in the graph are transactions, not accounts. A community of transactions is a pattern worth investigating, not a proven fraud ring.
 
 ## UI
-<img width="1280" height="680" alt="image" src="https://github.com/user-attachments/assets/ae0f15ef-6c00-45ac-9044-59e49a8b25bf" />
+<img width="1280" height="580" alt="image" src="https://github.com/user-attachments/assets/bd818ba9-c2a4-4fdf-9fb4-a63cd3e1ec57" />
+
+<img width="1280" height="584" alt="image" src="https://github.com/user-attachments/assets/d6b0db9f-cae2-48f8-9a01-c5fbc2941a70" />
+
+
 
